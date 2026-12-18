@@ -12,10 +12,17 @@
   <main class="app-shell">
     <header class="page-header">
       <div class="brand-mark" aria-hidden="true">＋</div>
-      <div>
+      <div class="header-copy">
         <p class="eyebrow">PERSONAL HEALTH LOG</p>
         <h1>日常血壓紀錄</h1>
         <p class="intro">簡單記下每一次測量，方便日後查看。</p>
+      </div>
+      <div class="theme-control">
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="切換為深色主題" aria-pressed="false" title="切換為深色主題">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <p id="theme-message" class="theme-message" role="status" aria-live="polite" hidden></p>
       </div>
     </header>
 

@@ -1,17 +1,70 @@
 :root {
   color-scheme: light;
   --ink: #20302d;
+  --heading-ink: #253b34;
+  --label-ink: #3a4b46;
+  --soft-ink: #77847f;
+  --record-notes-ink: #677570;
+  --badge-ink: #64736e;
   --muted: #75827f;
   --line: #e6ece9;
+  --field-line: #dfe7e3;
+  --record-line: #edf1ef;
+  --empty-line: #d7e1dc;
   --green: #237b68;
   --green-dark: #1b6556;
   --mint: #eaf5f1;
+  --badge: #f2f6f4;
   --canvas: #f5f7f6;
   --white: #fff;
+  --canvas-glow: #e8f4ef;
+  --button-text: #fff;
+  --placeholder: #a5afab;
+  --unit: #8b9793;
+  --slash: #899590;
+  --footer: #929d99;
+  --panel-shadow: rgb(34 70 58 / 5%);
+  --record-shadow: rgb(34 70 58 / 3%);
+  --brand-line: #d5e8e0;
+  --focus-ring: rgb(35 123 104 / 25%);
+  --input-focus-ring: rgb(35 123 104 / 10%);
   --danger: #a63e39;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf6f2;
+  --heading-ink: #edf6f2;
+  --label-ink: #d4e2dc;
+  --soft-ink: #a7bbb3;
+  --record-notes-ink: #b3c3bd;
+  --badge-ink: #b9cbc4;
+  --muted: #a1b2ab;
+  --line: #33433e;
+  --field-line: #465851;
+  --record-line: #3a4a45;
+  --empty-line: #53655f;
+  --green: #63bea7;
+  --green-dark: #86cdb9;
+  --mint: #213a33;
+  --badge: #263732;
+  --canvas: #101816;
+  --white: #192320;
+  --canvas-glow: #1b302a;
+  --button-text: #102019;
+  --placeholder: #7f968e;
+  --unit: #9fb1aa;
+  --slash: #9aaca5;
+  --footer: #93a69f;
+  --panel-shadow: rgb(0 0 0 / 24%);
+  --record-shadow: rgb(0 0 0 / 16%);
+  --brand-line: #3c5a50;
+  --focus-ring: rgb(99 190 167 / 35%);
+  --input-focus-ring: rgb(99 190 167 / 16%);
+  --danger: #f19b95;
 }
 
 * {
@@ -23,7 +76,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 12% 0%, #e8f4ef 0, transparent 35rem),
+    radial-gradient(ellipse at 12% 0%, var(--canvas-glow) 0, transparent 35rem),
     var(--canvas);
   color: var(--ink);
 }
@@ -41,18 +94,76 @@ body {
   margin-bottom: 32px;
 }
 
+.header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
 .brand-mark {
   display: grid;
   width: 58px;
   height: 58px;
   flex: 0 0 58px;
   place-items: center;
-  border: 1px solid #d5e8e0;
+  border: 1px solid var(--brand-line);
   border-radius: 18px;
   background: var(--mint);
   color: var(--green);
   font-size: 30px;
   font-weight: 400;
+}
+
+.theme-control {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 5px 16px var(--record-shadow);
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  background: var(--mint);
+}
+
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.theme-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.theme-message {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 260px;
+  margin: 0;
+  color: var(--danger);
+  font-size: 11px;
+  text-align: right;
 }
 
 .eyebrow {
@@ -91,7 +202,7 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--white);
-  box-shadow: 0 14px 40px rgb(34 70 58 / 5%);
+  box-shadow: 0 14px 40px var(--panel-shadow);
 }
 
 .entry-panel {
@@ -110,8 +221,8 @@ h2 {
 .record-count {
   padding: 7px 11px;
   border-radius: 999px;
-  background: #f2f6f4;
-  color: #64736e;
+  background: var(--badge);
+  color: var(--badge-ink);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -130,7 +241,7 @@ h2 {
 }
 
 .field label {
-  color: #3a4b46;
+  color: var(--label-ink);
   font-size: 13px;
   font-weight: 600;
 }
@@ -138,7 +249,7 @@ h2 {
 .unit,
 .optional {
   margin-left: 4px;
-  color: #8b9793;
+  color: var(--unit);
   font-size: 11px;
   font-weight: 400;
 }
@@ -147,10 +258,10 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid #dfe7e3;
+  border: 1px solid var(--field-line);
   border-radius: 9px;
   outline: none;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   font: inherit;
   font-size: 14px;
@@ -171,14 +282,14 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #a5afab;
+  color: var(--placeholder);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #69a895;
-  box-shadow: 0 0 0 3px rgb(35 123 104 / 10%);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
 }
 
 .details-grid {
@@ -217,7 +328,7 @@ textarea:focus {
   border: 0;
   border-radius: 9px;
   background: var(--green);
-  color: #fff;
+  color: var(--button-text);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -234,7 +345,7 @@ textarea:focus {
 }
 
 .save-button:focus-visible {
-  outline: 3px solid rgb(35 123 104 / 25%);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -259,12 +370,12 @@ textarea:focus {
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--white);
-  box-shadow: 0 5px 16px rgb(34 70 58 / 3%);
+  box-shadow: 0 5px 16px var(--record-shadow);
 }
 
 .record-date {
   margin: 0;
-  color: #77847f;
+  color: var(--soft-ink);
   font-size: 12px;
 }
 
@@ -278,7 +389,7 @@ textarea:focus {
 }
 
 .record-values strong {
-  color: #253b34;
+  color: var(--heading-ink);
   font-size: 21px;
   font-weight: 600;
   letter-spacing: 0.015em;
@@ -286,7 +397,7 @@ textarea:focus {
 
 .record-values .slash,
 .record-values .pulse-value {
-  color: #899590;
+  color: var(--slash);
   font-size: 13px;
 }
 
@@ -310,8 +421,8 @@ textarea:focus {
   grid-column: 1 / -1;
   margin: 0;
   padding-top: 10px;
-  border-top: 1px solid #edf1ef;
-  color: #677570;
+  border-top: 1px solid var(--record-line);
+  color: var(--record-notes-ink);
   font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -319,7 +430,7 @@ textarea:focus {
 
 .empty-state {
   padding: 30px 20px;
-  border: 1px dashed #d7e1dc;
+  border: 1px dashed var(--empty-line);
   border-radius: 13px;
   color: var(--muted);
   text-align: center;
@@ -334,7 +445,7 @@ textarea:focus {
 
 footer {
   margin-top: 24px;
-  color: #929d99;
+  color: var(--footer);
   font-size: 11px;
   text-align: center;
 }
@@ -347,6 +458,20 @@ footer {
 
   .entry-panel {
     padding: 22px 18px 19px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .theme-message {
+    width: 200px;
   }
 
   .time-badge {

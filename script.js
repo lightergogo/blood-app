@@ -1,20 +1,65 @@
 (() => {
   const STORAGE_KEY = "daily-blood-pressure-records";
+  const THEME_STORAGE_KEY = "daily-blood-pressure-theme";
   const form = document.querySelector("#record-form");
   const formMessage = document.querySelector("#form-message");
   const storageMessage = document.querySelector("#storage-message");
   const recordsList = document.querySelector("#records-list");
   const recordCount = document.querySelector("#record-count");
+  const themeToggle = document.querySelector("#theme-toggle");
+  const themeIcon = themeToggle?.querySelector(".theme-icon");
+  const themeMessage = document.querySelector("#theme-message");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
 
   if (
     !(form instanceof HTMLFormElement) ||
     !(formMessage instanceof HTMLElement) ||
     !(storageMessage instanceof HTMLElement) ||
     !(recordsList instanceof HTMLElement) ||
-    !(recordCount instanceof HTMLElement)
+    !(recordCount instanceof HTMLElement) ||
+    !(themeToggle instanceof HTMLButtonElement) ||
+    !(themeIcon instanceof HTMLElement) ||
+    !(themeMessage instanceof HTMLElement)
   ) {
-    throw new Error("找不到血壓紀錄所需的頁面元素。");
+    throw new Error("找不到血壓紀錄或主題切換所需的頁面元素。");
   }
+
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "切換為淺色主題" : "切換為深色主題");
+    themeToggle.title = isDark ? "切換為淺色主題" : "切換為深色主題";
+    themeIcon.textContent = isDark ? "☾" : "☀";
+    if (themeColor instanceof HTMLMetaElement) {
+      themeColor.content = isDark ? "#101816" : "#f5f7f6";
+    }
+  };
+
+  let currentTheme = "light";
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      currentTheme = savedTheme;
+    }
+  } catch (error) {
+    themeMessage.hidden = false;
+    themeMessage.textContent = `無法讀取主題偏好：${error.message}；目前使用淺色主題。`;
+  }
+  applyTheme(currentTheme);
+
+  themeToggle.addEventListener("click", () => {
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    applyTheme(currentTheme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+      themeMessage.hidden = true;
+      themeMessage.textContent = "";
+    } catch (error) {
+      themeMessage.hidden = false;
+      themeMessage.textContent = `無法儲存主題偏好：${error.message}；本次切換仍已套用。`;
+    }
+  });
 
   const dateFormatter = new Intl.DateTimeFormat("zh-TW", {
     year: "numeric",

@@ -1,0 +1,384 @@
+:root {
+  color-scheme: light;
+  --ink: #20302d;
+  --muted: #75827f;
+  --line: #e6ece9;
+  --green: #237b68;
+  --green-dark: #1b6556;
+  --mint: #eaf5f1;
+  --canvas: #f5f7f6;
+  --white: #fff;
+  --danger: #a63e39;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, #e8f4ef 0, transparent 35rem),
+    var(--canvas);
+  color: var(--ink);
+}
+
+.app-shell {
+  width: min(100% - 40px, 850px);
+  margin: 0 auto;
+  padding: 58px 0 30px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  border: 1px solid #d5e8e0;
+  border-radius: 18px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 5px;
+  font-size: clamp(24px, 4vw, 30px);
+  letter-spacing: 0.015em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 14px 40px rgb(34 70 58 / 5%);
+}
+
+.entry-panel {
+  padding: 26px 30px 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.time-badge,
+.record-count {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #f2f6f4;
+  color: #64736e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  color: #3a4b46;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.unit,
+.optional {
+  margin-left: 4px;
+  color: #8b9793;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dfe7e3;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input,
+select {
+  height: 44px;
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 72px;
+  padding: 11px 12px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a5afab;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #69a895;
+  box-shadow: 0 0 0 3px rgb(35 123 104 / 10%);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr;
+  gap: 16px;
+  margin-top: 19px;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.form-message.success-message {
+  color: var(--green-dark);
+}
+
+.save-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.save-button:hover {
+  background: var(--green-dark);
+}
+
+.save-button:active {
+  transform: translateY(1px);
+}
+
+.save-button:focus-visible {
+  outline: 3px solid rgb(35 123 104 / 25%);
+  outline-offset: 3px;
+}
+
+.records-section {
+  margin-top: 34px;
+}
+
+.records-heading {
+  margin-bottom: 15px;
+}
+
+.records-list {
+  display: grid;
+  gap: 11px;
+}
+
+.record-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--white);
+  box-shadow: 0 5px 16px rgb(34 70 58 / 3%);
+}
+
+.record-date {
+  margin: 0;
+  color: #77847f;
+  font-size: 12px;
+}
+
+.record-values {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-values strong {
+  color: #253b34;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.record-values .slash,
+.record-values .pulse-value {
+  color: #899590;
+  font-size: 13px;
+}
+
+.record-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex-direction: column;
+}
+
+.medication-tag {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--green-dark);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.record-notes {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid #edf1ef;
+  color: #677570;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  padding: 30px 20px;
+  border: 1px dashed #d7e1dc;
+  border-radius: 13px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.storage-message {
+  margin: 0 0 12px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+footer {
+  margin-top: 24px;
+  color: #929d99;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    width: min(100% - 28px, 520px);
+    padding-top: 32px;
+  }
+
+  .entry-panel {
+    padding: 22px 18px 19px;
+  }
+
+  .time-badge {
+    max-width: 125px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .measurements {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .save-button {
+    width: 100%;
+  }
+
+  .record-card {
+    padding: 16px;
+  }
+
+  .record-values strong {
+    font-size: 19px;
+  }
+}
